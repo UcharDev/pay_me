@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Payme Demo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+    input, button, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .error { color: red; }
+    .section { display: none; }
+    .visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN -->
+    <div id="loginSection" class="section visible">
+      <h2>Kirish</h2>
+      <input type="text" id="phone" placeholder="Telefon: +998901234567">
+      <input type="password" id="code" placeholder="Kod: 9009">
+      <p id="loginError" class="error"></p>
+      <button onclick="login()">Kirish</button>
+    </div>
+
+    <!-- HOME -->
+    <div id="homeSection" class="section">
+      <h2>Asosiy sahifa</h2>
+      <p>Balansingiz: <strong>1 000 000 000 000 000 000 so'm</strong></p>
+      <button onclick="showSection('cardSection')">💳 Karta qo‘shish</button>
+      <button onclick="showSection('paySection')">💸 To‘lov qilish</button>
+      <button onclick="showSection('historySection')">📜 To‘lovlar tarixi</button>
+      <button onclick="logout()">🚪 Chiqish</button>
+    </div>
+
+    <!-- CARD ADD -->
+    <div id="cardSection" class="section">
+      <h2>Karta qo‘shish</h2>
+      <input type="text" id="cardNumber" placeholder="Karta raqami">
+      <input type="text" id="expireDate" placeholder="MM/YY">
+      <button onclick="addCard()">Qo‘shish</button>
+      <button onclick="showSection('homeSection')">⬅ Orqaga</button>
+    </div>
+
+    <!-- PAYMENT -->
+    <div id="paySection" class="section">
+      <h2>To‘lov qilish</h2>
+      <input type="text" id="payTo" placeholder="Telefon yoki karta">
+      <input type="number" id="payAmount" placeholder="Summani kiriting">
+      <button onclick="makePayment()">To‘lov qilish</button>
+      <button onclick="showSection('homeSection')">⬅ Orqaga</button>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="historySection" class="section">
+      <h2>To‘lovlar tarixi</h2>
+      <ul id="historyList"></ul>
+      <button onclick="showSection('homeSection')">⬅ Orqaga</button>
+    </div>
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(el => el.classList.remove('visible'));
+      document.getElementById(id).classList.add('visible');
+    }
+
+    function login() {
+      const phone = document.getElementById('phone').value;
+      const code = document.getElementById('code').value;
+      if (phone === '+998901234567' && code === '1111') {
+        showSection('homeSection');
+        localStorage.setItem('isLoggedIn', 'true');
+      } else {
+        document.getElementById('loginError').textContent = "Xato telefon raqam yoki kod";
+      }
+    }
+
+    function logout() {
+      localStorage.clear();
+      showSection('loginSection');
+    }
+
+    function addCard() {
+      const card = document.getElementById('cardNumber').value;
+      const date = document.getElementById('expireDate').value;
+      alert("Karta qo‘shildi: " + card + " (" + date + ")");
+      showSection('homeSection');
+    }
+
+    function makePayment() {
+      const to = document.getElementById('payTo').value;
+      const amount = document.getElementById('payAmount').value;
+      const list = document.getElementById('historyList');
+      const li = document.createElement('li');
+      li.textContent = `📤 ${to} ga ${amount} so‘m to‘lov (Demo)`;
+      list.appendChild(li);
+      alert("To‘lov amalga oshirildi (demo)");
+      showSection('homeSection');
+    }
+
+    // Avto login check
+    window.onload = () => {
+      if (localStorage.getItem('isLoggedIn') === 'true') {
+        showSection('homeSection');
+      }
+    };
+  </script>
+</body>
+</html>
